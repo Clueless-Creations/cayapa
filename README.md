@@ -12,4 +12,4 @@ For a compatible implementation of your own, see the [public Cayapa protocol and
 
 ## License
 
-Cayapa is available under the [MIT License](LICENSE). The bundled Archivo font carries its [own license](server/public/archivo-OFL.txt).
+The [MIT License](LICENSE) covers Cayapa and the protocol snapshot in this repository. That snapshot preserves the publication notes from the separate protocol repository. The bundled Archivo font carries its [own license](server/public/archivo-OFL.txt).
