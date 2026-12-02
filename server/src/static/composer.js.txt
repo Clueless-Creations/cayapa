@@ -1,0 +1,309 @@
+(() => {
+  const form = document.querySelector("form.write-box");
+  if (!form) return;
+  const find = selector => form.querySelector(selector);
+  const draft = find(".compose-editor");
+  const text = find("textarea");
+  const selector = find("select");
+  const chooser = find(".mention-picker");
+  const results = find("[role=listbox]");
+  const status = find("[data-compose-status]");
+  const more = find("[data-mention-more]");
+  const send = find(".compose-send");
+  const uploadInput = find("[data-file-input]");
+  const candidates = new Map(Array.from(selector.options).filter(o => o.value).map(o => [o.value, {
+    id: o.value, label: o.text, name: o.dataset.name, detail: o.dataset.detail, kind: o.dataset.kind, disabled: o.disabled,
+  }]));
+  let next = form.dataset.nextMembers;
+  let searchRange;
+  let active = 0;
+  let matches = [];
+  let query = "";
+  let sending = false;
+  const files = [];
+  const selected = selector.value;
+  const field = (name, value) => {
+    const input = document.createElement("input");
+    input.type = "hidden";
+    input.name = name;
+    input.value = value;
+    input.dataset.composed = "";
+    form.append(input);
+  };
+  const setCaret = range => {
+    draft.focus();
+    const selection = getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+  };
+  function hidePicker() {
+    searchRange = null;
+    chooser.hidden = true;
+    draft.removeAttribute("aria-activedescendant");
+  }
+  function tokenFor(person) {
+    const chip = document.createElement("span");
+    chip.className = "compose-mention";
+    chip.contentEditable = "false";
+    chip.textContent = "@" + person.name;
+    chip.title = person.label;
+    chip.setAttribute("aria-label", "Mention " + person.label);
+    chip.dataset.actor = person.id;
+    return chip;
+  }
+  function insertMention(person) {
+    if (!person || person.disabled || !searchRange) return;
+    const range = searchRange;
+    const chip = tokenFor(person);
+    const space = document.createTextNode("\u00a0");
+    range.deleteContents();
+    range.insertNode(chip);
+    chip.after(space);
+    range.setStart(space, 1);
+    range.collapse(true);
+    setCaret(range);
+    hidePicker();
+    updateSend();
+  }
+  function highlight() {
+    Array.from(results.children).forEach((row, index) => row.setAttribute("aria-selected", String(index === active)));
+    const row = results.children[active];
+    if (row && matches.length) {
+      draft.setAttribute("aria-activedescendant", row.id);
+      row.scrollIntoView({ block: "nearest" });
+    } else draft.removeAttribute("aria-activedescendant");
+  }
+  function renderMatches() {
+    const needle = query.toLocaleLowerCase().trim();
+    matches = Array.from(candidates.values()).filter(p => p.label.toLocaleLowerCase().includes(needle));
+    matches.sort((a,b) => Number(a.disabled) - Number(b.disabled) || Number(b.name.toLocaleLowerCase().startsWith(needle)) - Number(a.name.toLocaleLowerCase().startsWith(needle)));
+    matches = matches.slice(0, 40);
+    active = matches.findIndex(p => !p.disabled);
+    results.replaceChildren();
+    for (const [index, p] of matches.entries()) {
+      const row = document.createElement("div");
+      row.setAttribute("role","option");
+      row.id = "mention-option-" + index;
+      row.setAttribute("aria-disabled",String(p.disabled));
+      const icon = document.createElement("span");
+      icon.className = "match-avatar " + (p.kind === "agent" ? "agent" : "person");
+      icon.textContent = p.name.trim().split(/\s+/).slice(0,2).map(s => s[0]).join("").toUpperCase();
+      icon.setAttribute("aria-hidden","true");
+      const lines = document.createElement("span");
+      const name = document.createElement("b");
+      name.textContent = p.name;
+      const detail = document.createElement("small");
+      detail.textContent = p.disabled ? p.detail + " · needs a distinct label" : p.detail;
+      lines.append(name,detail);
+      row.append(icon,lines);
+      row.addEventListener("mousedown", e => e.preventDefault());
+      row.addEventListener("click", () => insertMention(p));
+      results.append(row);
+    }
+    if (!matches.length) {
+      const empty = document.createElement("p");
+      empty.textContent = next ? "No matches on this page." : "No matching members.";
+      results.append(empty);
+    }
+    chooser.hidden = false;
+    more.hidden = !next;
+    highlight();
+  }
+  function lookup() {
+    const selection = getSelection();
+    const node = selection.anchorNode;
+    if (!selection.isCollapsed || node?.nodeType !== Node.TEXT_NODE || !draft.contains(node) || node.parentElement.closest("[contenteditable=false]")) return hidePicker();
+    const end = selection.anchorOffset;
+    const match = node.data.slice(0,end).match(/(?:^|\s)@([^@\n]{0,100})$/u);
+    if (!match) return hidePicker();
+    query = match[1];
+    searchRange = document.createRange();
+    searchRange.setStart(node,end - query.length - 1);
+    searchRange.setEnd(node,end);
+    renderMatches();
+  }
+  more.addEventListener("mousedown", e => e.preventDefault());
+  more.addEventListener("click", async () => {
+    if (!next || more.disabled) return;
+    more.disabled = true;
+    try {
+      const url = new URL(location.pathname + "/mention-options", location.origin);
+      url.searchParams.set("cursor",next);
+      const response = await fetch(url,{signal:AbortSignal.timeout(8000)});
+      if (!response.ok) throw new Error();
+      const data = await response.json();
+      for (const person of data.items) candidates.set(person.id,person);
+      next = data.next;
+      if (searchRange) renderMatches();
+      more.textContent = "More members";
+    } catch { more.textContent = "Retry loading members"; }
+    finally { more.disabled = false; }
+  });
+  function updateSend() {
+    send.disabled = sending || files.some(f => f.state !== "ready") || (!draft.innerText.trim() && !files.length);
+  }
+  const escapeMarkdown = value => value.replace(/([\\`*_[\]<>#~|!+.()>-])/g,"\\$1");
+  function markdown(node) {
+    if (node.nodeType === Node.TEXT_NODE) return escapeMarkdown(node.data.replaceAll("\u00a0"," "));
+    if (node.nodeType !== Node.ELEMENT_NODE) return "";
+    const children = Array.from(node.childNodes).map(markdown).join("");
+    switch (node.tagName) {
+      case "B":
+      case "STRONG":return children.trim() ? children.replace(/^(\s*)([\s\S]*?)(\s*)$/,"$1**$2**$3") : children;
+      case "I":
+      case "EM":return children.trim() ? children.replace(/^(\s*)([\s\S]*?)(\s*)$/,"$1*$2*$3") : children;
+      case "BR":return "\n";
+      case "LI":return "- " + children.trimEnd() + "\n";
+      case "DIV":
+      case "P":
+      case "UL":return (node.previousSibling ? "\n" : "") + children + (node.nextSibling ? "\n" : "");
+      default:return children;
+    }
+  }
+  function currentBody() {
+    const rich = !!draft.querySelector("b,strong,i,em,ul");
+    return {rich, value: (rich ? Array.from(draft.childNodes).map(markdown).join("") : draft.innerText).replaceAll("\u00a0"," ").trimEnd()};
+  }
+  draft.addEventListener("input", () => { lookup(); updateSend(); });
+  draft.addEventListener("click",lookup);
+  document.addEventListener("pointerdown", e => { if (!chooser.contains(e.target) && !draft.contains(e.target)) hidePicker(); });
+  draft.addEventListener("keydown", e => {
+    if (e.isComposing || e.keyCode === 229) return;
+    if (e.key === "Enter" && e.shiftKey) { hidePicker(); return; }
+    if (!chooser.hidden && ["ArrowUp","ArrowDown","Enter","Escape"].includes(e.key)) {
+      e.preventDefault();
+      if (e.key === "Escape") hidePicker();
+      else if (e.key === "Enter") insertMention(matches[active]);
+      else {
+        const count = matches.filter(p => !p.disabled).length;
+        if (count) active = (active + (e.key === "ArrowDown" ? 1 : -1) + count) % count;
+        highlight();
+      }
+    } else if (e.key === "Enter" && !e.shiftKey) {
+      e.preventDefault();
+      if (!send.disabled) form.requestSubmit(send);
+    }
+  });
+  draft.addEventListener("keyup", e => {
+    if (["ArrowLeft","ArrowRight","Home","End"].includes(e.key)) lookup();
+  });
+  draft.addEventListener("compositionend",lookup);
+  form.querySelectorAll("[data-format]").forEach(button => {
+    button.addEventListener("mousedown", e => e.preventDefault());
+    button.addEventListener("click", () => { draft.focus(); document.execCommand(button.dataset.format); updateSend(); });
+  });
+  find("[data-format-toggle]").onclick = e => {
+    const bar = find(".format-bar");
+    bar.hidden = !bar.hidden;
+    e.currentTarget.setAttribute("aria-expanded",String(!bar.hidden));
+  };
+  find("[data-at]").addEventListener("mousedown", e => e.preventDefault());
+  find("[data-at]").onclick = () => {
+    draft.focus();
+    const selection = getSelection();
+    if (!selection.rangeCount || !draft.contains(selection.anchorNode)) {
+      const range = document.createRange(); range.selectNodeContents(draft); range.collapse(false); setCaret(range);
+    }
+    const before = getSelection().getRangeAt(0).cloneRange();
+    before.setStart(draft,0);
+    document.execCommand("insertText",false,before.toString().match(/\S$/) ? " @" : "@");
+    lookup();
+  };
+  const types = {"png":"image/png","jpg":"image/jpeg","jpeg":"image/jpeg","pdf":"application/pdf","txt":"text/plain","md":"text/markdown"};
+  function fileCards() {
+    const tray = find("[data-files]");
+    tray.replaceChildren();
+    for (const item of files) {
+      const card = document.createElement("div");
+      card.className = "file-chip";
+      if (item.preview) {
+        const img = document.createElement("img");
+        img.alt = ""; img.src = item.preview; card.append(img);
+      }
+      const label = document.createElement("span");
+      const name = document.createElement("b"); name.textContent = item.file.name;
+      const state = document.createElement("small");
+      state.textContent = item.error || (item.state === "ready" ? Math.max(1,Math.ceil(item.file.size / 1024)) + " KB" : "Uploading…");
+      label.append(name,state); card.append(label);
+      if (item.state === "failed") {
+        const retry = document.createElement("button");
+        retry.type = "button"; retry.textContent = "Retry";
+        retry.onclick = () => stage(item); card.append(retry);
+      }
+      const remove = document.createElement("button");
+      remove.type = "button"; remove.textContent = "×";
+      remove.setAttribute("aria-label","Remove " + item.file.name);
+      remove.onclick = () => {
+        files.splice(files.indexOf(item),1);
+        if (item.preview) URL.revokeObjectURL(item.preview);
+        if (item.id) cancel(item.id);
+        fileCards();
+      };
+      card.append(remove); tray.append(card);
+    }
+    updateSend();
+  }
+  function cancel(id) {
+    fetch("/attachments/"+encodeURIComponent(id)+"/cancel",{method:"POST",signal:AbortSignal.timeout(5000)}).catch(() => {});
+  }
+  async function stage(item) {
+    item.state = "uploading"; item.error = ""; fileCards();
+    const url = new URL("/c/"+encodeURIComponent(form.dataset.conversation)+"/attachments",location.origin);
+    url.searchParams.set("name",item.file.name);
+    url.searchParams.set("size",String(item.file.size));
+    url.searchParams.set("intentKey",item.key);
+    try {
+      const response = await fetch(url,{method:"POST",headers:{"Content-Type":item.type},body:item.file,signal:AbortSignal.timeout(60000)});
+      const result = await response.json();
+      if (!response.ok || !result.id) throw new Error(result.error?.message || "Upload failed.");
+      item.id = result.id;
+      item.state = "ready";
+      if (!files.includes(item)) cancel(item.id);
+    } catch (error) {
+      item.state = "failed";
+      item.error = error instanceof SyntaxError || error instanceof TypeError ? "Upload failed. Try again." : error.message;
+    }
+    fileCards();
+  }
+  function addFiles(selectedFiles) {
+    status.textContent = "";
+    for (const file of selectedFiles) {
+      const extension = file.name.split(".").pop().toLowerCase();
+      const type = file.type === "text/plain" && extension === "md" ? "text/markdown" : (file.type || types[extension]);
+      if (files.length >= 4 || !Object.values(types).includes(type) || !file.size || file.size > 4*1024*1024) {
+        status.textContent = files.length >= 4 ? "A message can include up to four files." : "Choose a PNG, JPEG, PDF, text or Markdown file between 1 byte and 4 MiB.";
+        continue;
+      }
+      const item = {file,type,key:crypto.randomUUID(),state:"uploading",preview:type.startsWith("image/") ? URL.createObjectURL(file) : ""};
+      files.push(item); stage(item);
+    }
+  }
+  find("[data-attach]").onclick = () => uploadInput.click();
+  uploadInput.onchange = () => { addFiles(uploadInput.files); uploadInput.value = ""; };
+  draft.addEventListener("paste", e => {
+    e.preventDefault();
+    if (e.clipboardData.files.length) addFiles(e.clipboardData.files);
+    else document.execCommand("insertText",false,e.clipboardData.getData("text/plain"));
+  });
+  form.addEventListener("dragover", e => e.preventDefault());
+  form.addEventListener("drop", e => { e.preventDefault(); addFiles(e.dataTransfer.files); });
+  form.addEventListener("submit", e => {
+    if (send.disabled) { e.preventDefault(); return; }
+    form.querySelectorAll("[data-composed]").forEach(el => el.remove());
+    const body = currentBody();
+    text.value = body.value;
+    if (body.rich) field("format","markdown");
+    const recipients = new Set(Array.from(draft.querySelectorAll(".compose-mention[data-actor]")).map(chip => chip.dataset.actor).filter(id => candidates.has(id) && !candidates.get(id).disabled));
+    for (const id of recipients) field("mention",id);
+    for (const item of files) field("attachment",item.id);
+    sending = true; updateSend();
+  });
+  window.addEventListener("pageshow",() => { sending = false; updateSend(); });
+  if (selected && candidates.has(selected)) draft.append(tokenFor(candidates.get(selected)),document.createTextNode("\u00a0"));
+  else if (text.value) draft.textContent = text.value;
+  text.required = false;
+  selector.disabled = true;
+  find("[data-compose-fallback]").hidden = true;
+  find(".rich-compose").hidden = false;
+  updateSend();
+})();

@@ -1,0 +1,120 @@
+{
+  "implementation": "cayapa-independent-node-direct",
+  "implementationVersion": "0.3.0",
+  "authoringBoundary": "Independent Node author; only the frozen published protocol contract, schema, vectors, recorded errata, and referenced public standards. No other Cayapa implementation or conformance-runner source was inspected or imported.",
+  "snapshot": "direct-contract-v1",
+  "snapshotManifestSha256": "4f4025d264a32a4bf76db8c9f3fa89338cc13c2854d2ae8fc6c95cedfcd4430e",
+  "authoringInputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "3aa6df29b00ec6162402705d037ff244c81f816c3d52d2de9c19d5aba841635a"
+    },
+    {
+      "path": "ENGINEERING.md",
+      "sha256": "5f842b1703ad88e1a9140aa03ce5fe1db2f31003c1359b7f32cde2113ee41f5f"
+    },
+    {
+      "path": "protocol/core/0.3.md",
+      "sha256": "3632baa7154ac00a84ce8f322008149c150ff1219d1b85e450749a7f5d42e123"
+    },
+    {
+      "path": "protocol/profiles/direct-0.3.md",
+      "sha256": "0ef64fdcb34a59f6c439adaabb23b4f0d42d3754a882f322807e101b8cf0dd0f"
+    },
+    {
+      "path": "protocol/bindings/http-message-0.3.md",
+      "sha256": "5941e4509eb8755f9ce6d9409112dbf656677e98ec4aad0f468827936686009f"
+    },
+    {
+      "path": "protocol/security/http-signatures-0.3.md",
+      "sha256": "1df3c0a518bbc32467c3aef444c1ca61b3ef66cd53305343c5728e7f266313a9"
+    },
+    {
+      "path": "protocol/conformance/direct-fixture.md",
+      "sha256": "d030937422232648366c65071f3cb4ed8cd047cf56f39d16bca6ee7d984cd435"
+    },
+    {
+      "path": "protocol/schemas/direct-0.3.schema.json",
+      "sha256": "814515cab16f8d7e6c6060b21c8c65036883406066663b0dab56733c948ecccd"
+    },
+    {
+      "path": "protocol/vectors/direct-signatures.json",
+      "sha256": "dbb297361f2b1405ce07880fcdc4d32778ea3aa9ce5b077e3317a1e9f01d6036"
+    }
+  ],
+  "publishedErrata": [
+    {
+      "file": "protocol/conformance/direct-fixture.md",
+      "sha256": "560dfa7267efe75a5f9beccaa1709c1b5094c571db6b6db98bb4888877aed4e0",
+      "change": "Clarify control capacity counts request fingerprints, bounding their tombstones; duplicates do not add control slots."
+    },
+    {
+      "file": "protocol/security/http-signatures-0.3.md",
+      "sha256": "0e4edba0e4afcf2408dee3a60cb3ee8f10e53d2ccc8c7871b79fb6113c4e2469",
+      "change": "JWT time claims use integer number tokens without fraction or exponent notation."
+    },
+    {
+      "file": "protocol/conformance/direct-fixture.md",
+      "snapshot": "direct-fixture-v2.md",
+      "sha256": "1f645eeac6756279f24e87fc0cab970f41274f53eb02b57f19cd8c0353b14d07",
+      "change": "Clarify unknown outcomes may preserve observed HTTP status and use content-free transport, response, or configuration codes."
+    },
+    {
+      "file": "protocol/security/http-signatures-0.3.md",
+      "snapshot": "http-signatures-0.3-v2.md",
+      "sha256": "67a6e916a5795079d2dee27a7d903378ac724fd01a3d877a12060bd361ed1622",
+      "change": "Reject an actor public key matching any current locally pinned owner public key, comparing public-key bytes; no claim about unknown remote key reuse."
+    }
+  ],
+  "publicStandardsConsulted": [
+    {
+      "id": "RFC 3986",
+      "url": "https://www.rfc-editor.org/rfc/rfc3986.html",
+      "purpose": "URI grammar"
+    },
+    {
+      "id": "RFC 9110",
+      "url": "https://www.rfc-editor.org/rfc/rfc9110.html",
+      "purpose": "Media-type, token, quoted-string, and parameter grammar"
+    }
+  ],
+  "dependencies": {
+    "runtime": "Node.js >=22",
+    "externalPackages": [],
+    "standardModules": [
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "node:https",
+      "node:net",
+      "node:url"
+    ],
+    "cryptography": "Node standard Ed25519 and SHA-256 backed by its runtime cryptographic library",
+    "transport": "Node standard HTTPS with certificate and hostname verification; TLS >=1.2; redirects refused"
+  },
+  "persistence": {
+    "implementation": "Independently authored bounded JSON journal",
+    "commit": "Unique same-directory temporary file, fsync, atomic rename, parent-directory fsync",
+    "concurrency": "One server process per store; asynchronous bounded body collection followed by synchronous serialized mutation",
+    "sharedCayapaLibraries": false,
+    "sqlite": false
+  },
+  "privateKeyBoundary": "Receiver loads TLS private key and locally pinned owner public keys only. Native request process loads its explicitly supplied separate actor or owner private-key file.",
+  "verification": {
+    "runtime": "v24.22.3",
+    "syntax": "passed",
+    "publishedSignatureVectors": 2,
+    "narrowValidation": "passed",
+    "isolatedNativeHttpsAndRestart": "passed",
+    "crossImplementation": "reported separately by public conformance runner",
+    "allPinnedOwnerKeySeparation": "passed"
+  },
+  "claimsExcluded": [
+    "public deployment",
+    "production operations",
+    "recipient model consumption",
+    "application execution",
+    "transferable signed receipts",
+    "malicious-operator resistance"
+  ]
+}

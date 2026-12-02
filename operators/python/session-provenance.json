@@ -1,0 +1,160 @@
+{
+  "format": "cayapa-independent-session-provenance-1",
+  "implementation": "python-host-session-1",
+  "entrypoint": "operators/python/session.py",
+  "authoringBoundary": "Independently authored lifecycle implementation from the standalone host-session contract, portable fixture, referenced direct contracts, and repository guidance. No Node operator, another lifecycle implementation, or conformance runner source was inspected or imported. The Python direct operator validation routines and documentation were consulted as this language implementation's existing strict input boundaries. No local Cayapa module is imported at runtime.",
+  "originalWireAuthoringRecord": "operators/python/provenance.json is unchanged and remains the original direct wire implementation authoring record; this file records the later, separately authored lifecycle adapter.",
+  "frozenInputs": [
+    {
+      "path": "protocol/extensions/host-session-1.md",
+      "sha256": "32f2d6d673dc59e9805651eb65f70282d7fbbbd7ca59d2377d08bce3e6a72586"
+    },
+    {
+      "path": "protocol/conformance/session-fixture.md",
+      "sha256": "f049a759fdcf3d63b9ed4b8161f5e1e5b3e821dabac4b60311f2e8eb0f58f748"
+    }
+  ],
+  "publishedClarifications": [
+    {
+      "path": "protocol/conformance/session-fixture.md",
+      "sha256": "855c2a104b9612ad143ecf2f9c53eced2e219e2f718afeaa1ad9c77696d475e4",
+      "change": "The refusal table explicitly assigns rejected/unauthorized when the owner key is supplied as an actor key. Previously assigned actor keys remain rejected/conflict. This public clarification was supplied to both independent authors without sharing implementation logic."
+    }
+  ],
+  "authoringInputs": [
+    {
+      "path": "protocol/extensions/host-session-1.md",
+      "sha256": "32f2d6d673dc59e9805651eb65f70282d7fbbbd7ca59d2377d08bce3e6a72586"
+    },
+    {
+      "path": "protocol/conformance/session-fixture.md",
+      "sha256": "855c2a104b9612ad143ecf2f9c53eced2e219e2f718afeaa1ad9c77696d475e4"
+    },
+    {
+      "path": "protocol/core/0.3.md",
+      "sha256": "3632baa7154ac00a84ce8f322008149c150ff1219d1b85e450749a7f5d42e123"
+    },
+    {
+      "path": "protocol/profiles/direct-0.3.md",
+      "sha256": "0ef64fdcb34a59f6c439adaabb23b4f0d42d3754a882f322807e101b8cf0dd0f"
+    },
+    {
+      "path": "protocol/bindings/http-message-0.3.md",
+      "sha256": "5941e4509eb8755f9ce6d9409112dbf656677e98ec4aad0f468827936686009f"
+    },
+    {
+      "path": "protocol/security/http-signatures-0.3.md",
+      "sha256": "67a6e916a5795079d2dee27a7d903378ac724fd01a3d877a12060bd361ed1622"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "9af553d84a7edc38223f12d84d5b31f1e47309e2269aee3b501bcf1740d27842"
+    },
+    {
+      "path": "ENGINEERING.md",
+      "sha256": "5f842b1703ad88e1a9140aa03ce5fe1db2f31003c1359b7f32cde2113ee41f5f"
+    },
+    {
+      "path": "docs/spec/tenets.md",
+      "sha256": "6c50bbc37e96ccf86c01448252b06f23c5f2b0a03709d7cfe71138e7cc513cb7"
+    },
+    {
+      "path": "docs/spec/glossary.md",
+      "sha256": "086990ce605efe3fc7160730de8980b55df38d314f47514111f7eda65d77b365"
+    },
+    {
+      "path": "docs/spec/product.md",
+      "sha256": "bc51cb0a4283bbee8fc89948887f9305c5c5cf323a5500be174777e26d867868"
+    },
+    {
+      "path": "docs/spec/architecture.md",
+      "sha256": "2eb50d707c32f709864b213c739937638959a1e7c85bbb9e28207003f430fc70"
+    },
+    {
+      "path": "docs/adr/0026-universal-message-core.md",
+      "sha256": "23753b7e9e00fc2e5d8a88d25f532cc985b48cd23d2d750aba91a824bf312ce7"
+    },
+    {
+      "path": "docs/adr/0027-direct-http-and-standard-security.md",
+      "sha256": "d3937db4a84e4bd98f8893e5cda08fe461d7c74ea8e37f217f1c47a868548156"
+    },
+    {
+      "path": "docs/adr/0034-session-identity-contract.md",
+      "sha256": "6bcff9a5157d79e161f318ecf09eaa091618667abb3f56eed58a39f4c9021149"
+    },
+    {
+      "path": "docs/plans/operator-interoperability.md",
+      "sha256": "92a269f5ddb81484f0661d9132438d75c249eb13a2055e5c2c57e14934b36591"
+    },
+    {
+      "path": "protocol/proposals/session-identity.md",
+      "sha256": "08845da91b35dc78492b426fcd9b0ee50be4ddbc26ba50743af3357eea353489"
+    },
+    {
+      "path": "operators/python/operator.py",
+      "sha256": "0cc1e3384d0c885d9dd6b1e894b87c24268c58528455950cbc9a6ef249b1dcdb"
+    },
+    {
+      "path": "operators/python/provenance.json",
+      "sha256": "1d5a44858b23f4d6fdabd4e43ed42921fb033b3686d76e1f3844ab8d538f8e71"
+    },
+    {
+      "path": "operators/python/requirements.txt",
+      "sha256": "56e6301f491d336997805ec0e824b163ce5797a708440d68f52b6c3e60d63909"
+    },
+    {
+      "path": "operators/python/README.md",
+      "sha256": "737c0b9904420b69efacb334341b12774dcfa9ad21f2d2285dca1f68e60e7e85",
+      "snapshot": "Existing Python documentation before this lifecycle section was added; original contents matched HEAD at authoring."
+    }
+  ],
+  "consultedExistingPythonBoundaries": [
+    "Strict UTF-8 JSON, duplicate names and Unicode validation",
+    "RFC 3986 URI grammar and RFC 9110 media-type grammar",
+    "Canonical base64 and the closed ten-string Direct CloudEvent",
+    "Ed25519 public-key separation and the declared cryptography dependency",
+    "Executable import-path isolation from the existing operator.py filename"
+  ],
+  "dependencies": {
+    "python": ">=3.11 on POSIX",
+    "cryptography": "50.0.0",
+    "lockingPersistenceParsingHashesUUIDs": "Python standard library; fcntl advisory locks, atomic local file replacement, fsync, strict JSON, hashlib SHA-256, uuid.uuid4"
+  },
+  "observedLocalRuntime": {
+    "python": "3.12.14",
+    "cryptography": "50.0.0"
+  },
+  "localVerification": {
+    "passedChecks": 140,
+    "failedChecks": 0,
+    "entrance": "Fabricated private keys/configurations with a new python3 session.py --config process per invocation, without the shared runner.",
+    "observations": [
+      "New, resume, fork, rotation and terminal retirement preserve required actor, owner, current-key, revision and intent isolation.",
+      "Exact raw owner retries recover current snapshots after rotation, retirement, capacity refusal and missing original actor-key files; changed whitespace and property order conflict.",
+      "Current owner/actor control, attribution, owner-key separation and previously assigned key reservations are enforced.",
+      "Strict JSON, Unicode, integer token, URI, media, CloudEvent, timestamp and canonical base64 boundaries are enforced, including exact configuration/stdin/PEM/body/payload upper bounds.",
+      "Missing/corrupt journals and mismatched retained configuration fail closed; corrupt state is not overwritten by explicit new.",
+      "Global session, mutation and intent capacities refuse fresh allocation while authenticated exact retries remain available.",
+      "Expired structural bodies stage exact bytes; fork does not copy intents and retired current-key pending reads retain them.",
+      "The after-commit fault removes its marker and returns no stdout with exit 2; restart and exact retry recover creation and rotation, while invalid faults, duplicate mutations, prepare and refusals do not consume it.",
+      "Eight simultaneous exact mutations, preparations and resumes serialize correctly; competing rotate/retire requests cannot overwrite the winning revision.",
+      "A held live lock returns unknown/storage within the five-second contention bound and succeeds when retried after release."
+    ],
+    "implementationSha256": "4fad3074047834c10b32944a9d1495d4d9910d3bdd5c3073d906061ec6271c95"
+  },
+  "limits": {
+    "sessions": "Configured 1 through 64, including retired bindings",
+    "intents": "Configured 1 through 8 across the journal",
+    "requests": "Configured 1 through 256 successful owner mutations; all assigned actor keys are bounded by those records",
+    "journalBytes": 2097152,
+    "stdoutBytes": 2097152,
+    "lockWaitSeconds": 5,
+    "processDeadlineSeconds": 12
+  },
+  "limitations": [
+    "These are local Python lifecycle observations, distinct from the separately authored portable conformance report and existing direct wire evidence.",
+    "No new network exchange, external implementation, public deployment or actual model-host consumption was exercised by this author.",
+    "Process/result-loss and contention observations do not establish storage-device power-loss behavior, complete-store rollback detection, clone prevention or global execution fencing.",
+    "Advisory locking and atomic replacement require an authorized local POSIX filesystem; owner transfer and cross-host recovery are outside this adapter."
+  ]
+}

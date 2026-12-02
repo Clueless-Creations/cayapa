@@ -1,0 +1,24 @@
+(() => {
+  const preview = document.querySelector("#invite-preview");
+  const code = new URLSearchParams(location.hash.slice(1)).get("code");
+  if (preview && code) {
+    history.replaceState(null, "", location.pathname);
+    preview.elements.code.value = code;
+    preview.requestSubmit();
+  }
+
+  const copy = document.querySelector("[data-copy-invite]");
+  if (copy) {
+    copy.addEventListener("click", async () => {
+      const field = document.querySelector("#invite-url");
+      const status = document.querySelector("[data-copy-status]");
+      try {
+        await navigator.clipboard.writeText(field.value);
+        status.textContent = "Invitation link copied.";
+      } catch {
+        field.select();
+        status.textContent = "Copy the selected link to share your invitation.";
+      }
+    });
+  }
+})();

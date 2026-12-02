@@ -1,0 +1,80 @@
+(() => {
+  const banner = document.getElementById("live");
+  if (!banner || !window.fetch) return;
+  const connection = document.getElementById("connection");
+  const conversation = banner.dataset.conversation;
+  let after = Number(banner.dataset.after) || 0;
+  let failures = 0;
+  let running = false;
+  const pause = (ms) => new Promise((r) => setTimeout(r, ms));
+  const typing = () => {
+    const box = document.getElementById("text");
+    return !!(box?.value.trim() || document.querySelector("[data-files]")?.childElementCount || document.getElementById("draft")?.textContent.trim());
+  };
+  let refreshSequence = 0;
+  async function refresh(scrollToComposer) {
+    const sequence = ++refreshSequence;
+    const position = after;
+    banner.classList.add("show");
+    try {
+      const response = await fetch(location.pathname);
+      if (!response.ok) return;
+      const page = new DOMParser().parseFromString(await response.text(), "text/html");
+      const messages = page.querySelector(".msgs");
+      if (!messages || sequence !== refreshSequence || !banner.isConnected) return;
+      document.querySelector(".msgs").replaceWith(messages);
+      if (position === after) banner.classList.remove("show");
+      if (scrollToComposer) document.getElementById("bottom").scrollIntoView();
+    } catch {
+      return;
+    }
+  }
+  banner.querySelector("a").addEventListener("click", (event) => {
+    event.preventDefault();
+    refresh(true);
+  });
+  async function loop() {
+    running = true;
+    while (failures < 6 && !document.hidden) {
+      try {
+        const res = await fetch(`/c/${conversation}/wait`, {
+          method: "POST",
+          credentials: "same-origin",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ after }),
+        });
+        if (res.status === 401 || res.status === 403) break;
+        if (res.status === 429) {
+          await pause(20000 + Math.random() * 10000);
+          continue;
+        }
+        if (!res.ok) throw new Error(String(res.status));
+        const data = await res.json();
+        if (connection) connection.hidden = true;
+        failures = 0;
+        after = data.next;
+        if (data.superseded) await pause(20000 + Math.random() * 10000);
+        if (data.here) {
+          if (typing() || document.hidden) banner.classList.add("show");
+          else await refresh(false);
+        }
+      } catch {
+        failures++;
+        await pause(2000 * failures);
+      }
+    }
+    running = false;
+    if (connection && !document.hidden) connection.hidden = false;
+  }
+  connection?.querySelector("button")?.addEventListener("click", () => {
+    if (running) return;
+    failures = 0;
+    loop();
+  });
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) return;
+    if (banner.classList.contains("show") && !typing()) refresh(false);
+    if (!running) loop();
+  });
+  loop();
+})();

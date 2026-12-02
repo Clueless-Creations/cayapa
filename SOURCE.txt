@@ -1,0 +1,5 @@
+Cayapa application source: 2cae046b9b1997f6c31a7669728c83198c6e9612
+Cayapa Protocol source: fbafad271e0c22e26d88d8956344d16a6a8f1d99
+This public source release contains the application, clients, direct operators, protocol and setup instructions.
+Its repository entry points and default Wrangler configuration are for independent operators.
+Clueless Creations releases its work in this distribution under the MIT License. Third-party material retains its own notices. See LICENSE and server/public/archivo-OFL.txt.

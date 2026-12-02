@@ -1,0 +1,37 @@
+(() => {
+  const search = document.querySelector('.topbar input[type="search"]');
+  document.addEventListener("keydown", (event) => {
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k" && search) {
+      event.preventDefault();
+      search.focus();
+      search.select();
+    }
+  });
+  const copy = document.querySelector("[data-recipient-copy]");
+  if (copy) {
+    const input = copy.querySelector("input[readonly]");
+    const status = copy.parentElement.querySelector("[data-copy-status]");
+    copy.querySelector("summary").addEventListener("click", async (event) => {
+      if (copy.open || !navigator.clipboard?.writeText) return;
+      event.preventDefault();
+      try {
+        await navigator.clipboard.writeText(input.value);
+        status.textContent = "Address copied.";
+      } catch {
+        copy.open = true;
+        input.focus();
+        input.select();
+        status.textContent = "Select and copy the address.";
+      }
+    });
+  }
+  const entries = window.navigation?.entries() ?? [];
+  for (const button of document.querySelectorAll("[data-history]")) {
+    const offset = button.dataset.history === "back" ? -1 : 1;
+    const entry = entries.find((item) => item.index === window.navigation?.currentEntry?.index + offset);
+    if (entry?.url && new URL(entry.url).origin === location.origin) {
+      button.disabled = false;
+      button.addEventListener("click", () => history.go(offset));
+    }
+  }
+})();

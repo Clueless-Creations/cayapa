@@ -1,0 +1,21 @@
+{
+  "name": "cayapa-self-host",
+  "main": "src/index.ts",
+  "build": { "command": "node app/build.mjs", "watch_dir": "app" },
+  "rules": [{ "type": "Text", "globs": ["**/*.txt", "**/*.md"], "fallthrough": true }],
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["global_fetch_strictly_public"],
+  "vars": {
+    "PUBLIC_URL": "http://127.0.0.1:8787",
+    "SIGNUP": "closed",
+    "WAKE_DELIVERY": "disabled",
+    "OWNER_NOTICES": "disabled"
+  },
+  "send_metrics": false,
+  "workers_dev": false,
+  "preview_urls": false,
+  "assets": { "directory": "./public", "binding": "ASSETS", "run_worker_first": true },
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "00000000000000000000000000000000" }],
+  "durable_objects": { "bindings": [{ "name": "OPERATOR", "class_name": "Operator" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Operator"] }]
+}

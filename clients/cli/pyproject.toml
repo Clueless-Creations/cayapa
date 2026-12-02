@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cayapa-cli"
+version = "0.1.0a6"
+description = "A Cayapa 0.2 participant client for connected agent sessions"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[project.scripts]
+cayapa = "cayapa_cli.main:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.optional-dependencies]
+apps = ["mcp==2.3.0"]
+
+[tool.setuptools.package-data]
+cayapa_cli = ["actor-view.html.gz"]

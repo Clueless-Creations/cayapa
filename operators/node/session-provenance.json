@@ -1,0 +1,217 @@
+{
+  "implementation": "cayapa-independent-node-host-session",
+  "implementationVersion": "1.0.0",
+  "contract": "host-session/1",
+  "implementationSource": {
+    "path": "operators/node/session.mjs",
+    "sha256": "3d1b426e17a4c092fcb9d1a93fcddab7779d2e1fd52a3adcc599409e45829a66"
+  },
+  "authoringBoundary": "Independent Node lifecycle increment authored from the frozen host lifecycle and portable fixture contracts, the existing standalone Direct contracts, governance context, and this language's own independently authored wire module and documentation. No Python operator or lifecycle source, other lifecycle implementation, or conformance-runner source was inspected or imported. The coordinator supplied the same public refusal clarification to both authors. No implementation logic was shared with the other lifecycle author.",
+  "originalWireAuthoringRecord": {
+    "path": "operators/node/provenance.json",
+    "sha256": "7f2b58c9dad29d5d5dc202b53d2b6aa6420922c2b6dc934bfd1cbfc82de633ff",
+    "unchanged": true,
+    "relationship": "The original record remains the historical wire-implementation provenance. This separate record describes lifecycle authoring and explicitly records reuse of existing Node wire validation helpers; it does not claim those helpers were reauthored for this increment."
+  },
+  "authoringInputs": [
+    {
+      "path": "ENGINEERING.md",
+      "sha256": "5f842b1703ad88e1a9140aa03ce5fe1db2f31003c1359b7f32cde2113ee41f5f",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "protocol/core/0.3.md",
+      "sha256": "3632baa7154ac00a84ce8f322008149c150ff1219d1b85e450749a7f5d42e123",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "protocol/profiles/direct-0.3.md",
+      "sha256": "0ef64fdcb34a59f6c439adaabb23b4f0d42d3754a882f322807e101b8cf0dd0f",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "protocol/bindings/http-message-0.3.md",
+      "sha256": "5941e4509eb8755f9ce6d9409112dbf656677e98ec4aad0f468827936686009f",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "protocol/security/http-signatures-0.3.md",
+      "sha256": "67a6e916a5795079d2dee27a7d903378ac724fd01a3d877a12060bd361ed1622",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "protocol/extensions/host-session-1.md",
+      "sha256": "32f2d6d673dc59e9805651eb65f70282d7fbbbd7ca59d2377d08bce3e6a72586",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "protocol/conformance/session-fixture.md",
+      "sha256": "f049a759fdcf3d63b9ed4b8161f5e1e5b3e821dabac4b60311f2e8eb0f58f748",
+      "revision": "initial frozen fixture supplied to the isolated authors"
+    },
+    {
+      "path": "operators/node/operator.mjs",
+      "sha256": "47d458bd11a9a77050759ae3a198750713f920036c6e8185d7aeb9bad4363447",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "operators/node/README.md",
+      "sha256": "4da82defecd07b63c495d1408c45649fa78cce348bc61031be05e7389e214293",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "operators/node/provenance.json",
+      "sha256": "7f2b58c9dad29d5d5dc202b53d2b6aa6420922c2b6dc934bfd1cbfc82de633ff",
+      "revision": "authoring-working-tree-snapshot"
+    }
+  ],
+  "governanceAndContextInputs": [
+    {
+      "path": "AGENTS.md",
+      "sha256": "3cd781fbcf216de638952d294f5734e1a814ffcf12f72031c411c1c47e321843",
+      "revision": "f19b53fb8a2d2dc909e4087f3b83062dd9f3960f"
+    },
+    {
+      "path": "docs/spec/tenets.md",
+      "sha256": "6c50bbc37e96ccf86c01448252b06f23c5f2b0a03709d7cfe71138e7cc513cb7",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "docs/spec/glossary.md",
+      "sha256": "086990ce605efe3fc7160730de8980b55df38d314f47514111f7eda65d77b365",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "docs/spec/product.md",
+      "sha256": "bc51cb0a4283bbee8fc89948887f9305c5c5cf323a5500be174777e26d867868",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "docs/spec/architecture.md",
+      "sha256": "26b25261dbaec0095ba29bd03120e51069d4d09997051abef93ba434173d3208",
+      "revision": "f19b53fb8a2d2dc909e4087f3b83062dd9f3960f"
+    },
+    {
+      "path": "docs/adr/0026-universal-message-core.md",
+      "sha256": "c51da9bfb1c5de55bfdd1163f0495405a7ede7e0a30edd61c84e3c706c561a59",
+      "revision": "f19b53fb8a2d2dc909e4087f3b83062dd9f3960f"
+    },
+    {
+      "path": "docs/adr/0027-direct-http-and-standard-security.md",
+      "sha256": "a244b36bc598ee4729cca3c8e230005b8949e564adeb05f63ba042842998d3a5",
+      "revision": "f19b53fb8a2d2dc909e4087f3b83062dd9f3960f"
+    },
+    {
+      "path": "docs/adr/0034-session-identity-contract.md",
+      "sha256": "6bcff9a5157d79e161f318ecf09eaa091618667abb3f56eed58a39f4c9021149",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "protocol/proposals/session-identity.md",
+      "sha256": "08845da91b35dc78492b426fcd9b0ee50be4ddbc26ba50743af3357eea353489",
+      "revision": "authoring-working-tree-snapshot"
+    },
+    {
+      "path": "docs/plans/operator-interoperability.md",
+      "sha256": "d34241e85cff9aae44735e589fbf605aa7be5604eb35d522e0cd350896f0ec6a",
+      "revision": "f19b53fb8a2d2dc909e4087f3b83062dd9f3960f"
+    }
+  ],
+  "publicClarifications": [
+    {
+      "path": "protocol/conformance/session-fixture.md",
+      "originalSha256": "f049a759fdcf3d63b9ed4b8161f5e1e5b3e821dabac4b60311f2e8eb0f58f748",
+      "clarifiedSha256": "855c2a104b9612ad143ecf2f9c53eced2e219e2f718afeaa1ad9c77696d475e4",
+      "change": "The refusal table explicitly names an owner key supplied as an actor key as rejected/unauthorized. Previously assigned actor-key reuse remains rejected/conflict."
+    }
+  ],
+  "dependencies": {
+    "runtime": "Node.js >=24 on POSIX",
+    "externalPackages": [],
+    "directStandardModules": [
+      "node:fs",
+      "node:path",
+      "node:crypto",
+      "node:sqlite"
+    ],
+    "existingLanguageLocalModule": {
+      "path": "operators/node/operator.mjs",
+      "sha256": "47d458bd11a9a77050759ae3a198750713f920036c6e8185d7aeb9bad4363447",
+      "importedExports": [
+        "strictJson",
+        "decodeBase64",
+        "validUri",
+        "parseMessage"
+      ],
+      "purpose": "Reuse this Node implementation's existing strict JSON, canonical base64, absolute-URI and closed Direct CloudEvent validators. Imported module main dispatch is guarded; lifecycle operations perform no network I/O."
+    },
+    "cryptography": "Runtime Ed25519 public-key derivation, SHA-256 and random UUID allocation",
+    "serialization": "SQLite OS file locking through Node's bundled standard node:sqlite module; no shared lifecycle or persistence library"
+  },
+  "persistence": {
+    "authoritativeState": "Checksummed, bounded private JSON journal containing the fixed owner/public-pin/limits binding, retained owner mutation records and staged outgoing bytes. Current session bindings and earlier actor-key assignments are reconstructed by validating and replaying the bounded mutation records.",
+    "mutationEquivalence": "SHA-256 fingerprint of the entire original stdin byte sequence, without property-order, whitespace, newline or path normalization",
+    "commit": "Write statePath.next with mode 0600, fsync the file, atomically rename it over statePath, then fsync the parent directory before reporting success",
+    "concurrency": "Every operation acquires BEGIN IMMEDIATE on private statePath.lock before reading authoritative state, and releases it after result determination. SQLite OS locks release after process death. Busy acquisition returns unknown/storage; no stale-lock eviction occurs.",
+    "lockWaitMilliseconds": 1500,
+    "maximumJournalBytes": 2097152,
+    "maximumLockFileBytes": 65536,
+    "stagingFiles": "One reserved, bounded statePath.next file reused only while serialized; an interrupted staging file is never authoritative",
+    "capacity": "Configured maxima of 64 retained sessions, 8 retained outgoing intents globally and 256 successful owner mutation records. Every actor-key assignment belongs to one retained successful mutation. No eviction or reuse operation exists.",
+    "custody": "The preexisting parent directory must be owned by the invoking effective user and deny group/other writes. State and sidecars must be owned regular files with no group/other permissions or additional hard links. State and sidecar symlinks are refused."
+  },
+  "privateKeyBoundary": "Only explicit owner administration reads an owner private-key file, matching its derived raw public key to the configured pin before retained-result recovery. Ordinary actor operations read only their supplied actor key and check the current binding revision/key. Key files are bounded Ed25519 PKCS#8/SPKI PEM. Neither private bytes nor supplied key-file paths are retained in the journal or emitted in results/audit output.",
+  "verification": {
+    "runtime": "v24.22.3",
+    "syntax": "passed node --check operators/node/session.mjs",
+    "focusedAuthoringAssertions": 457,
+    "assertionMeaning": "Includes process-completion, output-bound and exit-status checks as well as named behavioral assertions; this is not a portable conformance case count.",
+    "localFixtureLimits": [
+      {
+        "sessions": 8,
+        "intents": 8,
+        "requests": 32
+      },
+      {
+        "sessions": 1,
+        "intents": 1,
+        "requests": 2
+      },
+      {
+        "sessions": 3,
+        "intents": 1,
+        "requests": 8
+      }
+    ],
+    "focusedChecks": [
+      "new, stable resume, fork isolation, actor-key rotation and terminal retirement",
+      "exact raw mutation retries after later rotation and retirement, with an absent original actor-key file, and at configured capacity",
+      "wrong/missing authority, owner-versus-actor separation and permanent used-key/reference reservation",
+      "strict JSON and duplicate-name/BOM/Unicode checks, integer token grammar, URI/media/timestamp/base64 checks and key/input/body/payload bounds",
+      "exact prepared bytes, expired-but-structural preparation, current-key pending access and global intent capacity",
+      "configuration binding/limits mismatch, malformed and syntactically valid corrupted state, and private-key/path absence from the journal",
+      "concurrent identical new intents, concurrent distinct new bindings and conflicting same-revision rotations",
+      "bounded active-lock contention and successful reopening after SIGKILL of a process holding the OS lock"
+    ],
+    "observedFaultSchedules": [
+      "fixture after-commit result loss for creation",
+      "fixture after-commit result loss for rotation",
+      "fixture after-commit result loss for retirement",
+      "invalid armed fault refused before first commit",
+      "duplicates, refused operations and prepare leave an armed fault unconsumed"
+    ],
+    "crossImplementation": "Separately executed and recorded by the independent portable coordinator; no runner source was inspected by this author",
+    "temporaryFixtureCustody": "Disposable key/configuration/state directories were removed after local checks"
+  },
+  "claimsExcluded": [
+    "new wire capability or remote enrollment API",
+    "automatic message sends, delegations, discovery, receiver setup or publication",
+    "remote withdrawal implied by local rotation or retirement",
+    "global clone detection or exclusive physical-host execution",
+    "detection of a complete authoritative-store rollback",
+    "storage-device power-loss or malicious-local-administrator resistance",
+    "independently maintained external implementation",
+    "actual model consumption, wake, reply or application execution",
+    "public deployment or production operation"
+  ]
+}

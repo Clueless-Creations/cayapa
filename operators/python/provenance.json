@@ -1,0 +1,106 @@
+{
+  "format": "cayapa-independent-operator-provenance-1",
+  "implementation": "python-direct-0.3",
+  "entrypoint": "operators/python/operator.py",
+  "authoringBoundary": "Independently authored from the frozen normative contract and published errata. No reference implementation, Node operator, legacy client, shared Cayapa code, or new conformance runner source was read or imported.",
+  "snapshot": "direct-contract-v1",
+  "authoringInputs": [
+    {
+      "path": "protocol/core/0.3.md",
+      "sha256": "3632baa7154ac00a84ce8f322008149c150ff1219d1b85e450749a7f5d42e123"
+    },
+    {
+      "path": "protocol/profiles/direct-0.3.md",
+      "sha256": "0ef64fdcb34a59f6c439adaabb23b4f0d42d3754a882f322807e101b8cf0dd0f"
+    },
+    {
+      "path": "protocol/bindings/http-message-0.3.md",
+      "sha256": "5941e4509eb8755f9ce6d9409112dbf656677e98ec4aad0f468827936686009f"
+    },
+    {
+      "path": "protocol/security/http-signatures-0.3.md",
+      "sha256": "1df3c0a518bbc32467c3aef444c1ca61b3ef66cd53305343c5728e7f266313a9"
+    },
+    {
+      "path": "protocol/conformance/direct-fixture.md",
+      "sha256": "d030937422232648366c65071f3cb4ed8cd047cf56f39d16bca6ee7d984cd435"
+    },
+    {
+      "path": "protocol/schemas/direct-0.3.schema.json",
+      "sha256": "814515cab16f8d7e6c6060b21c8c65036883406066663b0dab56733c948ecccd"
+    },
+    {
+      "path": "protocol/vectors/direct-signatures.json",
+      "sha256": "dbb297361f2b1405ce07880fcdc4d32778ea3aa9ce5b077e3317a1e9f01d6036"
+    },
+    {
+      "path": "AGENTS.md",
+      "sha256": "3aa6df29b00ec6162402705d037ff244c81f816c3d52d2de9c19d5aba841635a"
+    },
+    {
+      "path": "ENGINEERING.md",
+      "sha256": "5f842b1703ad88e1a9140aa03ce5fe1db2f31003c1359b7f32cde2113ee41f5f"
+    },
+    {
+      "path": "inputs.json",
+      "sha256": "4f4025d264a32a4bf76db8c9f3fa89338cc13c2854d2ae8fc6c95cedfcd4430e"
+    }
+  ],
+  "publishedErrata": [
+    {
+      "path": "protocol/conformance/direct-fixture.md",
+      "sha256": "560dfa7267efe75a5f9beccaa1709c1b5094c571db6b6db98bb4888877aed4e0",
+      "change": "Clarify control capacity counts request fingerprints, bounding their tombstones; duplicates do not add control slots.",
+      "publicationManifest": {
+        "path": "errata.json",
+        "sha256": "968aa1dc85ff2ce7dfb8f4468e3d5b7196c25151e44347bdf8d26d9e3da2a5fc"
+      }
+    },
+    {
+      "path": "protocol/security/http-signatures-0.3.md",
+      "sha256": "0e4edba0e4afcf2408dee3a60cb3ee8f10e53d2ccc8c7871b79fb6113c4e2469",
+      "change": "JWT time claims use integer number tokens without fraction or exponent notation.",
+      "publicationManifest": {
+        "path": "security-errata.json",
+        "sha256": "a12ce44d92cfa92ca82205dc177cadf641eb038ea6d7ac5729dcccd0b6928831"
+      }
+    },
+    {
+      "path": "protocol/conformance/direct-fixture.md",
+      "publication": "direct-fixture-v2.md",
+      "sha256": "1f645eeac6756279f24e87fc0cab970f41274f53eb02b57f19cd8c0353b14d07",
+      "change": "Unknown outcome examples are illustrative; preserve actually observed statuses, with content-free transport, response, or configuration codes."
+    },
+    {
+      "path": "protocol/security/http-signatures-0.3.md",
+      "publication": "http-signatures-0.3-v2.md",
+      "sha256": "67a6e916a5795079d2dee27a7d903378ac724fd01a3d877a12060bd361ed1622",
+      "change": "Reject any actor public key equal by raw bytes to any current owner pin at the receiver, including issuer and recipient owner pins."
+    }
+  ],
+  "publicStandardsConsulted": [
+    "https://www.rfc-editor.org/rfc/rfc3986.html",
+    "https://www.rfc-editor.org/rfc/rfc9110.html"
+  ],
+  "dependencies": {
+    "python": ">=3.11",
+    "cryptography": "50.0.0",
+    "httpTlsSqlite": "Python standard library"
+  },
+  "observedLocalRuntime": {
+    "python": "3.12.14",
+    "cryptography": "50.0.0",
+    "sqlite": "3.53.1"
+  },
+  "localVerification": [
+    "Python compilation and native command startup",
+    "Both published exact signature bases, signature verification, and deterministic synthetic signatures",
+    "Narrow URI, media-type, duplicate JSON, Unicode, and integer-token checks",
+    "Disposable direct-TLS public-adapter acceptance, retry, conflict, response-loss/restart, owner and admission withdrawal, and exact handoff inspection",
+    "Targeted delegation checks reject issuer-key and other pinned-owner-key reuse under different key identifiers, while accepting a distinct actor key."
+  ],
+  "limitations": [
+    "Cross-implementation conformance is reported by the separately authored public runner.",
+    "Local TLS checks do not prove public deployment, production operations, recipient execution, or resistance to a dishonest recipient."
+  ]
+}

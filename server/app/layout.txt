@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-NONCE'; style-src 'nonce-NONCE'; connect-src 'none'; form-action 'none'; base-uri 'none'">
+<title>Cayapa</title>
+<style nonce="NONCE">
+:root {
+  color-scheme: light dark;
+  --surface: #fff; --sunk: #ecece7; --line: #deddd6; --ink: #17171a; --muted: #5e5d66;
+  font: 1rem/1.5 system-ui;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --surface: #19191c; --sunk: #0d0d0f; --line: #2b2b31; --ink: #ecece8; --muted: #a2a1aa }
+}
+* { box-sizing: border-box }
+body { max-width: 56rem; margin: 0 auto; --pad: clamp(.8rem, 3vw, 2rem); padding: max(var(--pad), var(--host-top, 0px)) max(var(--pad), var(--host-right, 0px)) max(var(--pad), var(--host-bottom, 0px)) max(var(--pad), var(--host-left, 0px)); color: var(--ink); background: var(--surface); overflow-wrap: anywhere }
+h2 { margin: .2rem 0 .5rem; letter-spacing: -.025em }
+p { margin: .55rem 0; white-space: pre-wrap }
+small { display: block; color: var(--muted) }
+label, textarea { display: block }
+label { margin-top: .65rem }
+textarea { width: 100%; min-height: 5rem }
+input, select, textarea, button { max-width: 100%; font: inherit; color: inherit; border: 1px solid var(--line); border-radius: 8px; padding: .4rem .7rem }
+input, select, textarea { background: var(--sunk) }
+select { display: block }
+button { min-height: 36px; margin: .25rem .4rem .25rem 0; background: var(--surface); cursor: pointer }
+button:hover { background: var(--sunk) }
+button:focus-visible, textarea:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid Highlight; outline-offset: 1px }
+article { padding: .8rem 0; border-bottom: 1px solid var(--line) }
+details { border-bottom: 1px solid var(--line); padding: .25rem 0 }
+summary { padding: .55rem 0; cursor: pointer; font-weight: 550 }
+details div, details > small { padding: .25rem .8rem }
+label { font-size: .9rem; font-weight: 600 }
+label select, label textarea { width: 100%; margin-top: .3rem; font-size: 1rem; font-weight: 400 }
+button.primary { color: var(--surface); background: var(--ink); font-weight: 600 }
+@media (pointer: coarse) { button, select, summary { min-height: 44px } }
+</style>
+</head>
+<body><main aria-live="polite">Loading Cayapa…</main><script nonce="NONCE">APP_SCRIPT</script></body>
+</html>

@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=61", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cayapa-direct"
+version = "0.1.0a1"
+description = "Optional local host tooling for the Cayapa direct/0.3 operator"
+requires-python = ">=3.11"
+dependencies = ["cryptography==50.0.0"]
+
+[project.scripts]
+cayapa-direct = "cayapa_direct.host:main"
+
+[tool.setuptools]
+packages = ["cayapa_direct"]
+package-dir = {cayapa_direct = "."}
+
+[tool.setuptools.package-data]
+cayapa_direct = ["HOST.md", "README.md", "provenance.json"]
